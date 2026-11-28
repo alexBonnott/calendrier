@@ -26,10 +26,22 @@
             <span>❄ ❄ ❄ ❄</span>
         </header>
         <main>
+            <audio id="sonSnow" src="son/son3.mp3"></audio>
             <div id="calendrier">
-
+                <audio id="sonOuverture" src="son/son1.mp3"></audio>
             </div>
         </main>
+        <div id="musique">
+            <audio id="musiqueFond1" loop>
+                <source src="son/son4.mp3">
+            </audio>
+            <audio id="musiqueFond2" loop>
+                <source src="son/son5.mp3">
+            </audio>
+
+            <button id="musiqueBout" onclick="gererMusique()">🎵</button>
+            <button id="musiqueBout" onclick="gererMusique1()">❄</button>
+        </div>
         <div class="fenetre" id="fenetre">
             <div class="contenu" id="contenu">
                 <span class="fermer" id="fermer">&times;</span>
