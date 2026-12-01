@@ -202,12 +202,57 @@ let cadeau = [
                     <p>Note de coeur : <span>Accord barbe à papa</span></p>
                     <p>Notes de fond : <span>Muscs blancs, Vanille</span></p>
                 </div>`,  `<img class="image" src="image/image7.webp">`],
+    ['❓',`<div id="questionnaireC">
+                <h2 class="titreQ">Question sur notre couple</h2>
+                <div class="questionD">
+                    <p id="numQ"> Question 1/7</p>
+                    <p id="question">Notre date de rencontre ?</p>
+                    <div id="radioB">
+                        <label id="l1" for="choix1">
+                            <input type="radio" name="choix" value="1"> 11/04/2026<br>
+                        </label>
+                        <label id="l2" for="choix2">
+                            <input type="radio" name="choix" value="2"> 10/04/2026<br>
+                        </label>
+                        <label id="l3" for="choix3">
+                            <input type="radio" name="choix" value="2"> 09/04/2030<br>
+                        </label>
+                    </div>
+                </div>
+                <button id="bout" class="bouttonQ" onclick="Qsuivante()">Suivant</button>
+            </div>`, `<img class="image" src="image/cap9.png">`],
+    ['📸',`<a href="image/cadre.png" download><svg class="definitions">
+    <defs>
+        <clipPath id="decoupe-coeur" clipPathUnits="objectBoundingBox">
+            <path d="
+                M 0.5 0.95
+                C 0.42 0.85, 0.05 0.58, 0.05 0.30
+                C 0.05 0.13, 0.18 0.03, 0.32 0.03
+                C 0.41 0.03, 0.48 0.10, 0.5 0.22
+                C 0.52 0.10, 0.59 0.03, 0.68 0.03
+                C 0.82 0.03, 0.95 0.13, 0.95 0.30
+                C 0.95 0.58, 0.58 0.85, 0.5 0.95
+                Z
+            "/>
+        </clipPath>
+    </defs>
+</svg>
+
+<div class="cadre-coeur">
+    <div id="coeur"></div>
+</div></a>`, `<img class="image" src="image/cap10.png">`],
     ['',``],
     ['',``],
     ['',``],
-    ['',``],
-    ['',``],
-    ['',``],
+    ['🍫',
+        `<div class="chocolat">
+            <h2>Ourson guimauve au coeur tendre</h2>
+            <img id="chocolat1" src="image/image10.png" />
+            <p>Chocolat à la guimauve, parfum vanille coeur praliné noisette<br>Chocolattier Jonathan Pautet à Dijon.</p>
+            
+        </div>`, 
+        `<img class="image" src="image/image10.png">`
+    ],
     ['🧴', `
                 <div class="parfum">
                     <h2>Parfum Adopt 10 ml: Cœur à cœur</h2>
@@ -219,12 +264,42 @@ let cadeau = [
     ['',``],
     ['',``],
     ['',``],
-    ['',``]
+    ['🧴', `
+                <div class="parfum">
+                    <h2>Coffret eau de parfum 30 ml + crème main 30ml : Rouge Envoûtant</h2>
+                    <img src="image/image9.webp" id="image24">
+                    <p>Note de tête : <span>Fraise, Baies givrées</span></p>
+                    <p>Note de coeur : <span>Nectar de fleurs</span></p>
+                    <p>Notes de fond : <span>Bois précieux</span></p>
+                </div>`,  `<img class="image" src="image/image9.webp"> `],
 ];
 
-let page = [{gauche : `<h2>Notre première photo ensemble</h2><img class="imageAlbum" src="image/image1.jpg"/><p>21 Avril 2026</p>`, droite : `<p>deded</p>`},
-            {gauche : `<p>DEDDD</p><img class="imageAlbum" src="image/image1.jpg"/>`, droite : `<p>ddd</p>`}
+let date = new Date();
+
+let page = [{gauche : `<h2>Notre première photo ensemble</h2><img class="imageAlbum" src="image/image1.jpg"/><p>21 Avril 2026</p>`, droite : `<p>La toute première photo qu'on a fait essemble, 11 jours après notre rencontre 🥰🥰🥰.</p>`},
+            {gauche : `<p>Ma photo préféré</p><img class="imageAlbum" src="image/image11.jpg"/><p>27 Avril 2026</p>`, droite : `<p>Cette photo est ma préféré de toutes. Tu as un regard qui me rend fous 😂😂. Tu es magnifique.</p>`},
+            {gauche : `<p>Notre photo la plus folle</p><img class="imageAlbum" src="image/image12.jpg"/><p>16 Novembre 2026</p>`, droite : `<p>Sous la pluis 😂🥰. Se sourire Mama ... . Si j'etait un bonhome de neige, je fondrais pour lui 🤭😂</p>`},
+            {gauche : `<p></p><img class="imageAlbum" src="image/image13.jpg"/><p>27 Avril 2026</p>`, droite : `<p>Tu est magnifique mon coeur🥰</p>`},
+            {gauche : `<p>Notre photo la plus passionée</p><img class="imageAlbum" src="image/image14.jpg"/><p>27 Avril 2026</p>`, droite : `<p>Je la trouve tellement belle, celle si aussi🥰.</p>`},
+            {gauche : `<p>Famille</p><img class="imageAlbum" src="image/image15.jpg"/><p> ???? </p>`, droite : `<p>Notre famille dans le futur. Je l'espère ... </p>`}
 ];
+
+let dateR = new Date("2026-04-10");
+let diff = date - dateR;
+
+let questions = [{q : "Notre date de rencontre (jour/mois/année) ?", r : ["11/04/2026", "10/04/2026", "9/04/2030", 2]},
+                 {q : "Notre endroit préféré ?", r : ["Parc", "Moulin-Liron", "Ville", 1]},
+                 {q : "Qui a fait le premier pas ?", r : ["Toi", "Moi", "Darkness", 1]},
+                 {q : "Comment je suis ?", r : ["Beau", "Laid", "Très beau", 2]},
+                 {q : "Depuis combien de temps sommes-nous ensemble", r : [Math.floor(diff / (1000 * 60 * 60 * 24)) + " jours", "325 jours", "215 jours", 1]},
+                 {q : "Quel était ton premrier surnom ?", r : ["Coulevre", "Bro", "Albatros", 3]},
+                 {q : "Mon surnom préféré ?", r : ["Chaton", "Cactus", "Bro", 1]}
+
+];
+
+let note = 0;
+
+let question = 0;
 
 let musique1 = document.getElementById("musiqueFond1");
 let musique2 = document.getElementById("musiqueFond2");
@@ -253,12 +328,21 @@ let fenetre = document.getElementById("fenetre");
 let titre = document.getElementById("titre");
 let contenu = document.getElementById("cadeau");
 let fermer = document.getElementById("fermer");
-let date = new Date();
 let jour = date.getDate();
 let mois = date.getMonth()
 let son = document.getElementById("sonOuverture");
 let numeroPage = 0;
 let animation = false;
+let photos = [
+    "image/image1.jpg",
+    "image/image11.jpg",
+    "image/image12.jpg",
+    "image/image13.jpg",
+    "image/image14.jpg",
+    "image/image16.jpg",
+    
+];
+
 
 
 for (let i = 1; i <= 24; i++){
@@ -275,7 +359,7 @@ for (let i = 1; i <= 24; i++){
     porte.textContent = i;
     cases.appendChild(porte);
     cases.classList.add("case");
-    if (mois == 11 && jour >= i) {
+    if (mois == 11 && i <= jour) {
         cases.classList.add("accesible")
         if (localStorage.getItem("case" + i) === "ouverte") {
             porte.classList.add("anim");
@@ -320,6 +404,23 @@ for (let i = 1; i <= 24; i++){
                     like.textContent = like.textContent === "♡" ? "♥" : "♡";
                 });
                 });
+
+            }
+            if (i == 15){
+                let coeur = document.getElementById("coeur");
+                coeur.innerHTML = "";
+                for (let i = 0; i < 8 * 8; i++) {
+
+                    let cellule = document.createElement("div");
+                    cellule.className = "case-coeur";
+
+                    let img = document.createElement("img");
+
+                    img.src = photos[Math.floor(Math.random() * photos.length)];
+
+                    cellule.appendChild(img);
+                    coeur.appendChild(cellule);
+                }
             }
             if (i == 6){
                 let choses = [
@@ -352,6 +453,8 @@ for (let i = 1; i <= 24; i++){
         } 
     });
     
+
+    
     fermer.addEventListener("click", function(){
     fenetre.style.opacity = 0;
     fenetre.style.display = "none";
@@ -361,8 +464,8 @@ for (let i = 1; i <= 24; i++){
     });
     cal.appendChild(cases);
     
-    localStorage.clear();
 };
+
 
 function manger(){
     zone = document.getElementById("phrase");
@@ -446,3 +549,53 @@ function tournerPage(){
     }
     
 }
+
+let nombre = Math.floor(Math.random() * 3) + 1;
+
+
+function Qsuivante(){
+    if (question < questions.length){
+        let reponse = document.querySelector('input[name="choix"]:checked');
+        if (reponse !== null){
+            if (reponse.value == questions[question].r[3]){
+                note ++;
+                document.getElementById("questionnaireC").style.backgroundColor = "green";
+                document.getElementById("bout").disabled = true;
+                setTimeout(function(){
+                    document.getElementById("questionnaireC").style.backgroundColor = "#C6A982";
+                    document.getElementById("bout").disabled = false;
+                }, 1500);
+            }
+            else{
+                document.getElementById("bout").disabled = true;
+                document.getElementById("questionnaireC").style.backgroundColor = "red";
+                setTimeout(function(){
+                    document.getElementById("questionnaireC").style.backgroundColor = "#C6A982";
+                    document.getElementById("bout").disabled = false;
+                }, 1500);
+            }
+            if (question == questions.length-1){
+                setTimeout(function(){
+                    let d = document.getElementById("radioB");
+                    d.style.display = "none";
+                    document.getElementById("question").textContent = "Ton score est de " + note + "/" + questions.length;
+                    document.getElementById("bout").style.display = "none";
+                    document.getElementById("numQ").style.display = "none";
+                }, 1500);
+            }
+            else{
+                setTimeout(function(){
+                question ++;
+                document.getElementById("l1").innerHTML = `<input type="radio" name="choix" value="1"> ` + questions[question].r[0] + "<br>";
+                document.getElementById("l2").innerHTML = `<input type="radio" name="choix" value="2"> ` + questions[question].r[1] + "<br>";
+                document.getElementById("l3").innerHTML = `<input type="radio" name="choix" value="3"> ` + questions[question].r[2] + "<br>";
+                let num = document.getElementById("numQ");
+                num.textContent = "Question " + (question+1) + "/" + questions.length;
+                let q = document.getElementById("question");
+                q.textContent = questions[question].q;
+                }, 1500);
+            }
+        }
+    }
+}
+
